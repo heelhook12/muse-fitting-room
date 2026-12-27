@@ -1,0 +1,99 @@
+.addPiece .pieceFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 12px;
+}
+.addPiece .field,
+.addPiece .select {
+  min-width: 0;
+}
+.addPiece .fileSmall {
+  min-height: 44px;
+}
+.addPiece .slide {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}
+.addPiece .slide input {
+  height: 38px;
+}
+.addPiece .cutout img {
+  height: clamp(110px, 22dvh, 205px);
+}
+.addPiece .fitPreview {
+  height: clamp(230px, 43dvh, 420px);
+  margin-bottom: 14px;
+}
+.sheet .addPiece .fitNote {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #69594d;
+  margin: 15px 0 0;
+}
+.addPiece .fitNote svg {
+  margin: 0 3px 2px 0;
+}
+.addPiece .fitNote strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.addPiece .block {
+  margin-top: 15px;
+}
+.addPiece .fitBack {
+  width: 100%;
+  margin-top: 6px;
+  min-height: 44px;
+}
+.wardrobePicker {
+  display: grid;
+  gap: 7px;
+  margin-top: 15px;
+  font-size: 0.89rem;
+  font-weight: 550;
+  min-width: 0;
+}
+.wardrobePicker > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 2px;
+  padding: 3px;
+  background: #efe8df;
+  border-radius: 16px;
+}
+.wardrobePicker button {
+  border-radius: 13px;
+  min-height: 44px;
+  padding: 4px;
+  font-size: 0.9rem;
+  color: #705d50;
+  overflow-wrap: anywhere;
+}
+.wardrobePicker button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 4px #4926091c;
+  font-weight: 600;
+}
+.wardrobePicker small {
+  color: #705d50;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+@media (max-width: 390px) {
+  .addPiece .pieceFields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .addPiece .fitSpin {
+    animation: fitSpin 1.2s linear infinite;
+  }
+  @keyframes fitSpin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}

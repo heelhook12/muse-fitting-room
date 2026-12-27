@@ -1,0 +1,29 @@
+{
+  // Copy this file to wrangler.jsonc and supply your own resources.
+  // Provision MUSE_SECRET using the Worker's secret store.
+  "name": "replace-with-your-worker",
+  "main": "server/worker.mjs",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": ["enable_request_signal"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": { "S3_BUCKET": "<your-private-bucket>" },
+  "federated_credentials": [
+    {
+      "binding": "WARDROBE",
+      "provider": "aws",
+      "role_arn": "<your-federated-role-arn>",
+      "region": "us-east-1"
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "ratelimits": [
+    { "name": "LOGIN_LIMIT", "namespace_id": "1", "simple": { "limit": 10, "period": 60 } },
+    { "name": "RENDER_LIMIT", "namespace_id": "2", "simple": { "limit": 3, "period": 60 } }
+  ]
+}
