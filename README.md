@@ -1,54 +1,43 @@
-![Muse — a fitting room for two. The mobile fitting room and Together view with sample outfits.](docs/preview/muse.jpg)
+![Muse on a phone, showing the fitting room and two outfits side by side in Together.](docs/preview/muse.jpg)
 
 # Muse
 
-Build an outfit, compare it with a second look, and save the combinations you like. Muse is a mobile-first wardrobe app built with React, TypeScript and the Canvas API. Swapping a jacket or changing the way a bag is worn happens in the browser.
+I built Muse so we could plan what to wear together without piling half our closet on the bed.
 
-**[Fitting room](docs/preview/fitting-room.png) · [Together](docs/preview/together.png) · [Closet](docs/preview/closet.png) · [How it works](docs/architecture.md)**
+Swipe across the model to change one piece at a time. Keep the suede bomber, swap the white tee for a striped one, then see how it looks with the jacket half buttoned. Tap the two-person icon to dress both models side by side.
+
+[Fitting room](docs/preview/fitting-room.png) · [Together](docs/preview/together.png) · [Closet](docs/preview/closet.png)
 
 ## Try it locally
 
-Use Node.js 22.13 or newer and npm. From the repository root, run
+You’ll need Node.js 22.13 or newer and npm. Run these commands from the project folder.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the loopback URL Vite prints in the terminal. The demo includes **two fictional models and eight clothing categories**. No accounts, API keys, cloud storage or personal photos are needed.
+On the same computer, open the local address Vite prints in the terminal. Both sample wardrobes work without an account or API keys. If you’re using a mouse, click the arrows beside each layer.
 
-1. **Build a look.** Swipe across the model or use the arrows beside each clothing layer. Pick **Outerwear** to try the jacket open, partially fastened or closed.
-2. **Compare outfits.** Tap the two-person icon to open **Together**. Tap **Studio** to edit the second outfit while **Muse** keeps the first one.
-3. **Save a favorite.** Choose **Save look**, give it a name and reopen it from **Lookbook**. Choose **Wear this look** to keep editing.
+In **Together**, tap **Muse** or **Studio** to choose whose outfit to edit. The other outfit stays put. Choose **Save look** to name a favorite. To pick up where you left off, open **Lookbook**, select the outfit and tap **Wear this look**.
 
-Local looks stay in the current browser. Clearing site data removes them.
+The demo saves looks in your browser. Clearing site data removes them.
 
-## What runs where
+## How the clothes fit together
 
-| Feature | Local demo | Private server |
-| --- | :---: | :---: |
-| Browse, filter and style the two sample wardrobes | Yes | Yes |
-| Adjust hems, buttons, socks and handbag position | Yes | Yes |
-| Dress both models side by side | Yes | Yes |
-| Save and restore looks on the device | Yes | Yes |
-| Share fitted clothing between two sign-ins | — | Optional |
-| Fit an uploaded garment or render a full-photo try-on | — | Optional |
-| Ask for outfit suggestions | — | Optional |
+Try moving the cognac bag from **In hand** to **Over shoulder**. Watch where the handle disappears behind the fingers and where the strap meets the sleeve. The [handbag renderer](src/handbags.ts) uses the same [bag image](public/images/extra-7-0.webp) for both.
 
-The instant preview combines reusable clothing layers. It shows how pieces work together and can only approximate physical fit. The optional server integrates with private object storage and external AI providers. A confirmed AI request may incur charges.
+Muse uses React and TypeScript for the controls and [Canvas](src/studio.ts) to draw each outfit. The [suede bomber](public/images/jacket-0.webp) has four versions, from open to fully buttoned. The shirt underneath is a separate layer. When you swap tees, the browser redraws the outfit on the spot.
 
-## Development
+## Working on Muse
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the local sample wardrobe with hot reload |
-| `npm run preview` | Build and serve the demo on loopback |
-| `npm test` | Test wardrobe behavior and server routes with simulated services |
-| `npm run build` | Type-check and bundle the frontend for the authenticated Worker |
-| `npm run check` | Run the tests and production build |
+- `npm run preview` builds and serves the local demo.
+- `npm run check` runs the tests, checks types and builds the production app.
 
-See the [architecture and data flow](docs/architecture.md), [sample photography](docs/images.md), [contribution guide](CONTRIBUTING.md) and [privacy guidance](SECURITY.md).
+The production build expects a [private server](docs/architecture.md) for sign-in and shared wardrobes. Fitting uploaded garments and rendering realistic try-ons use OpenAI. Outfit suggestions use Anthropic with an optional OpenAI fallback. These services can incur charges.
 
-## Assets
+[Contributing](CONTRIBUTING.md) · [Privacy and security](SECURITY.md) · [Sample images](docs/images.md)
 
-The models and clothing shown here are generated samples. The bundled fonts are Bodoni Moda and DM Sans. Their [Bodoni Moda license](public/fonts/LICENSE-bodoni.txt) and [DM Sans license](public/fonts/LICENSE-dm.txt) are included.
+## License
+
+Muse is available under the [MIT License](LICENSE). The bundled fonts, [Bodoni Moda](public/fonts/LICENSE-bodoni.txt) and [DM Sans](public/fonts/LICENSE-dm.txt), retain their SIL Open Font Licenses.
